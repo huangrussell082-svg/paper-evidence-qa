@@ -1,0 +1,58 @@
+{
+  "source": {
+    "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+    "arxiv_id": "2310.11511v1",
+    "pdf_url": "https://arxiv.org/pdf/2310.11511v1",
+    "pdf_sha256": "D9EAA1398ABAC0DF67A9D0933A5BF8B6D9D83D2E72DA2A486073CD842DD52978",
+    "pdf_pages": 30,
+    "page_convention": "1-based physical PDF pages, including the title page",
+    "pdf_redistributed": false,
+    "note": "Table cells and arithmetic were checked against the pinned PDF. The PDF itself is not included in this repository."
+  },
+  "cases": [
+    {
+      "case_id": "ST1",
+      "question": "In Table 2, how much higher is Our Self-RAG 13B's PopQA accuracy than Our Self-RAG 7B's?",
+      "expected_answer": "Our Self-RAG 13B scores 55.8% versus 54.9% for 7B, which is 0.9 percentage points higher.",
+      "supporting_pages": [8],
+      "evidence_groups": [
+        {"claim": "Table 2 gives Our Self-RAG 13B 55.8 and Our Self-RAG 7B 54.9 on PopQA.", "supporting_pages": [8], "passage_signatures": [["7B 54.9 66.4", "13 B 55.8 69.3"]]},
+        {"claim": "The increase is 0.9 percentage points.", "supporting_pages": [8], "passage_signatures": [["7B 54.9 66.4", "13 B 55.8 69.3"]]}
+      ],
+      "should_refuse": false,
+      "table_reference": {"table": 2, "physical_page": 8, "rows": ["Our Self-RAG 13B", "Our Self-RAG 7B"], "column": "PopQA accuracy", "values": [55.8, 54.9], "expected_difference": 0.9, "difference_unit": "percentage points"}
+    },
+    {
+      "case_id": "ST2",
+      "question": "In Table 2, how much higher is Our Self-RAG 13B's ASQA citation precision than Our Self-RAG 7B's?",
+      "expected_answer": "Our Self-RAG 13B has ASQA citation precision of 70.3% versus 66.9% for 7B, a 3.4 percentage-point increase.",
+      "supporting_pages": [8],
+      "evidence_groups": [
+        {"claim": "Table 2 gives Our Self-RAG 13B 70.3 and Our Self-RAG 7B 66.9 for ASQA citation precision.", "supporting_pages": [8], "passage_signatures": [["74.3 66.9 67.8", "71.6 70.3 71.3"]]},
+        {"claim": "The increase is 3.4 percentage points.", "supporting_pages": [8], "passage_signatures": [["74.3 66.9 67.8", "71.6 70.3 71.3"]]}
+      ],
+      "should_refuse": false,
+      "table_reference": {"table": 2, "physical_page": 8, "rows": ["Our Self-RAG 13B", "Our Self-RAG 7B"], "column": "ASQA citation precision (pre)", "values": [70.3, 66.9], "expected_difference": 3.4, "difference_unit": "percentage points"}
+    },
+    {
+      "case_id": "ST3",
+      "question": "According to Table 3, how many more training instances does the GPT-4 Alpaca dataset have than FLAN-V2?",
+      "expected_answer": "GPT-4 Alpaca has 26,168 training instances and FLAN-V2 has 17,817, so it has 8,351 more.",
+      "supporting_pages": [18],
+      "evidence_groups": [
+        {"claim": "Table 3 lists 26,168 GPT-4 Alpaca training instances and 17,817 FLAN-V2 instances.", "supporting_pages": [18], "passage_signatures": [["GPT-4 Alpaca", "26,168", "FLAN-V2", "17,817"]]},
+        {"claim": "The difference is 8,351 instances.", "supporting_pages": [18], "passage_signatures": [["GPT-4 Alpaca", "26,168", "FLAN-V2", "17,817"]]}
+      ],
+      "should_refuse": false,
+      "table_reference": {"table": 3, "physical_page": 18, "rows": ["GPT-4 Alpaca", "FLAN-V2"], "column": "# of instances", "values": [26168, 17817], "expected_difference": 8351, "difference_unit": "instances"}
+    },
+    {
+      "case_id": "STR1",
+      "question": "According to Table 2, what is Our Self-RAG 13B's citation recall on TQA?",
+      "expected_answer": "The provided passages do not contain enough information to answer this question.",
+      "supporting_pages": [],
+      "should_refuse": true,
+      "table_reference": {"table": 2, "physical_page": 8, "missing_field": "Our Self-RAG 13B citation recall on TQA"}
+    }
+  ]
+}

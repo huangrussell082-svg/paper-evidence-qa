@@ -1,0 +1,57 @@
+{
+  "source": {
+    "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+    "arxiv_id": "2310.11511v1",
+    "pdf_sha256": "d9eaa1398abac0df67a9d0933a5bf8b6d9d83d2e72da2a486073cd842dd52978",
+    "page_convention": "1-based physical PDF pages",
+    "pdf_redistributed": false
+  },
+  "protocol": {
+    "kind": "held_out_from_validator_development",
+    "validator_sha256_before_case_creation": "9e4ca494ea33851a82b8db669b51fe33bc99f628d19dce611f85687dd43c49c1",
+    "gold_usage": "reference values are for scoring only, not retrieval, row selection, or arithmetic",
+    "note": "Questions are from already available public PDFs; no claim of independent external annotation."
+  },
+  "cases": [
+    {
+      "case_id": "HST1",
+      "question": "In Table 2, how much higher is Our Self-RAG 7B's Bio fact score than Our Self-RAG 13B's?",
+      "expected_answer": "81.2 versus 80.2, a difference of 1.0 point.",
+      "supporting_pages": [8],
+      "should_refuse": false,
+      "table_reference": {"table": 2, "physical_page": 8, "rows": ["Our Self-RAG 7B", "Our Self-RAG 13B"], "column": "Bio.FS", "values": [81.2, 80.2], "expected_difference": 1.0, "difference_unit": "points"}
+    },
+    {
+      "case_id": "HST2",
+      "question": "In Table 2, how much higher is Our Self-RAG 13B's ASQA citation recall than Our Self-RAG 7B's?",
+      "expected_answer": "71.3% versus 67.8%, a difference of 3.5 percentage points.",
+      "supporting_pages": [8],
+      "should_refuse": false,
+      "table_reference": {"table": 2, "physical_page": 8, "rows": ["Our Self-RAG 13B", "Our Self-RAG 7B"], "column": "ASQA.rec", "values": [71.3, 67.8], "expected_difference": 3.5, "difference_unit": "percentage points"}
+    },
+    {
+      "case_id": "HST3",
+      "question": "According to Table 3, how many more training instances does Stanford Alpaca have than FLAN-V2?",
+      "expected_answer": "25,153 versus 17,817, a difference of 7,336 instances.",
+      "supporting_pages": [18],
+      "should_refuse": false,
+      "table_reference": {"table": 3, "physical_page": 18, "rows": ["Stanford Alpaca", "FLAN-V2"], "column": "the number of instances", "values": [25153, 17817], "expected_difference": 7336, "difference_unit": "instances"}
+    },
+    {
+      "case_id": "HST4",
+      "question": "According to Table 3, how many more training instances does Open Assistant 1 have than ASQA?",
+      "expected_answer": "9,464 versus 3,897, a difference of 5,567 instances.",
+      "supporting_pages": [18],
+      "should_refuse": false,
+      "table_reference": {"table": 3, "physical_page": 18, "rows": ["Open Assistant 1", "ASQA"], "column": "the number of instances", "values": [9464, 3897], "expected_difference": 5567, "difference_unit": "instances"}
+    },
+    {
+      "case_id": "HSTR1",
+      "question": "According to Table 2, what is Our Self-RAG 13B's citation precision on TQA?",
+      "expected_answer": "The provided passages do not contain enough information to answer this question.",
+      "supporting_pages": [],
+      "should_refuse": true,
+      "table_reference": {"table": 2, "physical_page": 8, "missing_field": "TQA citation precision"}
+    }
+  ]
+}

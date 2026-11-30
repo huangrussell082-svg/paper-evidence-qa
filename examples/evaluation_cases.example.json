@@ -1,0 +1,24 @@
+{
+  "cases": [
+    {
+      "case_id": "Q1",
+      "question": "What is the main research question of the paper?",
+      "expected_answer": "Replace this text with a manually verified reference answer.",
+      "supporting_pages": [1],
+      "evidence_groups": [
+        {
+          "claim": "Replace this text with one atomic fact from the reference answer.",
+          "supporting_pages": [1]
+        }
+      ],
+      "should_refuse": false
+    },
+    {
+      "case_id": "R1",
+      "question": "Ask a question that the paper does not answer.",
+      "expected_answer": "The provided passages do not contain enough information to answer this question.",
+      "supporting_pages": [],
+      "should_refuse": true
+    }
+  ]
+}

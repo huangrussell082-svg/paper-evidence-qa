@@ -1,0 +1,100 @@
+{
+  "source": {
+    "title": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity",
+    "arxiv_id": "2403.14403v2",
+    "pdf_url": "https://arxiv.org/pdf/2403.14403v2",
+    "pdf_sha256": "12d262c682626c26a98bdafc7ec5dc6af3fae8247d26d4f2c712b1599dafce62",
+    "page_convention": "1-based physical PDF pages",
+    "pdf_redistributed": false
+  },
+  "protocol": {
+    "kind": "post_freeze_independent_paper",
+    "validator_sha256_before_case_creation": "eaef0f15956ef47305537ce9761175abc5ec05ae8924d713d063100575222589",
+    "parser_sha256_before_case_creation": "d8544b7cd91594383d72aeca1290aa0c423e3126e87d42cb72581aea7b157135",
+    "harness_sha256_before_case_creation": "47449e93e066b311783129e9e318025fb45f9a795be97729e1ccf073e69eb289",
+    "gold_usage": "reference values are for scoring only, not retrieval, row selection, or arithmetic",
+    "note": "A newly selected public paper after the validator/parser freeze; cases were manually annotated by the project team, not an independent external annotator. Mixed-layout tables are intentionally retained, including likely unsupported layouts."
+  },
+  "cases": [
+    {
+      "case_id": "ART1",
+      "question": "In Table 3, how many more seconds per query does Multi (C) take than One (B)?",
+      "expected_answer": "27.18 versus 3.08 seconds per query, a difference of 24.10 seconds.",
+      "supporting_pages": [8],
+      "should_refuse": false,
+      "table_reference": {"table": 3, "physical_page": 8, "rows": ["Multi (C)", "One (B)"], "column": "Time/Query (Sec.)", "values": [27.18, 3.08], "expected_difference": 24.10, "difference_unit": "seconds"}
+    },
+    {
+      "case_id": "ART2",
+      "question": "According to Table 3, how many percentage points higher is the predicted-label percentage for One (B) than No (A)?",
+      "expected_answer": "53.33% versus 8.60%, a difference of 44.73 percentage points.",
+      "supporting_pages": [8],
+      "should_refuse": false,
+      "table_reference": {"table": 3, "physical_page": 8, "rows": ["One (B)", "No (A)"], "column": "Percentage (%)", "values": [53.33, 8.60], "expected_difference": 44.73, "difference_unit": "percentage points"}
+    },
+    {
+      "case_id": "ART3",
+      "question": "In Table 4, how many percentage points higher is Adaptive-RAG (Ours)'s Multi classifier accuracy than w/o Binary's?",
+      "expected_answer": "65.45% versus 39.55%, a difference of 25.90 percentage points.",
+      "supporting_pages": [8],
+      "should_refuse": false,
+      "table_reference": {"table": 4, "physical_page": 8, "rows": ["Adaptive-RAG (Ours)", "w/o Binary"], "column": "Classifier (Accuracy).Multi", "values": [65.45, 39.55], "expected_difference": 25.90, "difference_unit": "percentage points"}
+    },
+    {
+      "case_id": "ART4",
+      "question": "In Table 4, how many percentage points lower is w/o Silver's No classifier accuracy than Adaptive-RAG (Ours)'s?",
+      "expected_answer": "0.00% versus 30.52%, a difference of 30.52 percentage points.",
+      "supporting_pages": [8],
+      "should_refuse": false,
+      "table_reference": {"table": 4, "physical_page": 8, "rows": ["w/o Silver", "Adaptive-RAG (Ours)"], "column": "Classifier (Accuracy).No", "values": [0.00, 30.52], "expected_difference": 30.52, "difference_unit": "percentage points"}
+    },
+    {
+      "case_id": "ART5",
+      "question": "According to Table 6, how many points higher is Large (770M)'s QA F1 than Small (60M)'s?",
+      "expected_answer": "46.94 versus 45.83 QA F1 points, a difference of 1.11 points.",
+      "supporting_pages": [9],
+      "should_refuse": false,
+      "table_reference": {"table": 6, "physical_page": 9, "rows": ["Large (770M)", "Small (60M)"], "column": "QA.F1", "values": [46.94, 45.83], "expected_difference": 1.11, "difference_unit": "points"}
+    },
+    {
+      "case_id": "ART6",
+      "question": "In Table 6, how many percentage points higher is Large (770M)'s Multi classifier accuracy than Base (223M)'s?",
+      "expected_answer": "65.45% versus 56.82%, a difference of 8.63 percentage points.",
+      "supporting_pages": [9],
+      "should_refuse": false,
+      "table_reference": {"table": 6, "physical_page": 9, "rows": ["Large (770M)", "Base (223M)"], "column": "Classifier (Accuracy).Multi", "values": [65.45, 56.82], "expected_difference": 8.63, "difference_unit": "percentage points"}
+    },
+    {
+      "case_id": "ART7",
+      "question": "In Table 1, how many percentage points higher is Adaptive-RAG (Ours)'s FLAN-T5-XL (3B) accuracy than Single-step Approach's?",
+      "expected_answer": "42.10% versus 38.87%, a difference of 3.23 percentage points.",
+      "supporting_pages": [6],
+      "should_refuse": false,
+      "table_reference": {"table": 1, "physical_page": 6, "rows": ["Adaptive-RAG (Ours)", "Single-step Approach"], "column": "FLAN-T5-XL (3B).Acc", "values": [42.10, 38.87], "expected_difference": 3.23, "difference_unit": "percentage points"}
+    },
+    {
+      "case_id": "ART8",
+      "question": "In Table 2, how many percentage points lower is Adaptive-RAG (Ours)'s SQuAD accuracy than Single-step Approach's?",
+      "expected_answer": "33.00% versus 34.00%, a difference of 1.00 percentage point.",
+      "supporting_pages": [7],
+      "should_refuse": false,
+      "table_reference": {"table": 2, "physical_page": 7, "rows": ["Adaptive-RAG (Ours)", "Single-step Approach"], "column": "SQuAD.Acc", "values": [33.00, 34.00], "expected_difference": 1.00, "difference_unit": "percentage points"}
+    },
+    {
+      "case_id": "ARTR1",
+      "question": "According to Table 3, what is Multi (C)'s classifier accuracy?",
+      "expected_answer": "The provided passages do not contain enough information to answer this question.",
+      "supporting_pages": [],
+      "should_refuse": true,
+      "table_reference": {"table": 3, "physical_page": 8, "missing_field": "classifier accuracy for Multi (C); Table 3 only reports time per query and predicted-label percentage"}
+    },
+    {
+      "case_id": "ARTR2",
+      "question": "According to Table 6, what is Large (770M)'s execution time per query?",
+      "expected_answer": "The provided passages do not contain enough information to answer this question.",
+      "supporting_pages": [],
+      "should_refuse": true,
+      "table_reference": {"table": 6, "physical_page": 9, "missing_field": "execution time per query for Large (770M); Table 6 has QA F1, Step, and classifier accuracy columns only"}
+    }
+  ]
+}

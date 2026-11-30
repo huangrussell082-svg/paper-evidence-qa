@@ -1,0 +1,100 @@
+{
+  "source": {
+    "title": "RAFT: Adapting Language Model to Domain Specific RAG",
+    "arxiv_id": "2403.10131v2",
+    "pdf_url": "https://arxiv.org/pdf/2403.10131v2",
+    "pdf_sha256": "d0b53459489069072344c7ba8a170c6608f7cb2a497fab8f095e6b604942f394",
+    "page_convention": "1-based physical PDF pages",
+    "pdf_redistributed": false
+  },
+  "protocol": {
+    "kind": "post_fix_independent_paper",
+    "validator_sha256_before_case_creation": "eaef0f15956ef47305537ce9761175abc5ec05ae8924d713d063100575222589",
+    "parser_sha256_before_case_creation": "4540eda2686a24f0b6fbfb4106fa86440a6b2e0108435886fdf3d4a4fc27d50e",
+    "harness_sha256_before_case_creation": "47449e93e066b311783129e9e318025fb45f9a795be97729e1ccf073e69eb289",
+    "gold_usage": "reference values are for scoring only, not retrieval, row selection, or arithmetic",
+    "note": "A new public paper selected after the parser fix was frozen; cases manually annotated from the PDF, without independent external annotation. No rules are changed after seeing this paper's score."
+  },
+  "cases": [
+    {
+      "case_id": "RAFT1",
+      "question": "In Table 1, how many percentage points higher is RAFT (LLaMA2-7B)'s PubMed accuracy than DSF + RAG's?",
+      "expected_answer": "73.30% versus 71.6%, a difference of 1.70 percentage points.",
+      "supporting_pages": [5],
+      "should_refuse": false,
+      "table_reference": {"table": 1, "physical_page": 5, "rows": ["RAFT (LLaMA2-7B)", "DSF + RAG"], "column": "PubMed", "values": [73.30, 71.6], "expected_difference": 1.70, "difference_unit": "percentage points"}
+    },
+    {
+      "case_id": "RAFT2",
+      "question": "According to Table 1, how many percentage points higher is RAFT (LLaMA2-7B)'s HotPot accuracy than DSF's?",
+      "expected_answer": "35.28% versus 6.38%, a difference of 28.90 percentage points.",
+      "supporting_pages": [5],
+      "should_refuse": false,
+      "table_reference": {"table": 1, "physical_page": 5, "rows": ["RAFT (LLaMA2-7B)", "DSF"], "column": "HotPot", "values": [35.28, 6.38], "expected_difference": 28.90, "difference_unit": "percentage points"}
+    },
+    {
+      "case_id": "RAFT3",
+      "question": "In Table 1, how many percentage points higher is RAFT (LLaMA2-7B)'s HuggingFace accuracy than DSF + RAG's?",
+      "expected_answer": "74.00% versus 42.59%, a difference of 31.41 percentage points.",
+      "supporting_pages": [5],
+      "should_refuse": false,
+      "table_reference": {"table": 1, "physical_page": 5, "rows": ["RAFT (LLaMA2-7B)", "DSF + RAG"], "column": "HuggingFace", "values": [74.00, 42.59], "expected_difference": 31.41, "difference_unit": "percentage points"}
+    },
+    {
+      "case_id": "RAFT4",
+      "question": "In Table 1, how many percentage points higher is RAFT (LLaMA2-7B)'s Torch Hub accuracy than DSF's?",
+      "expected_answer": "84.95% versus 84.94%, a difference of 0.01 percentage points.",
+      "supporting_pages": [5],
+      "should_refuse": false,
+      "table_reference": {"table": 1, "physical_page": 5, "rows": ["RAFT (LLaMA2-7B)", "DSF"], "column": "Torch Hub", "values": [84.95, 84.94], "expected_difference": 0.01, "difference_unit": "percentage points"}
+    },
+    {
+      "case_id": "RAFT5",
+      "question": "In Table 1, how many percentage points higher is RAFT (LLaMA2-7B)'s TensorFlow accuracy than LLaMA2-7B + RAG's?",
+      "expected_answer": "86.86% versus 43.06%, a difference of 43.80 percentage points.",
+      "supporting_pages": [5],
+      "should_refuse": false,
+      "table_reference": {"table": 1, "physical_page": 5, "rows": ["RAFT (LLaMA2-7B)", "LLaMA2-7B + RAG"], "column": "TensorFlow", "values": [86.86, 43.06], "expected_difference": 43.80, "difference_unit": "percentage points"}
+    },
+    {
+      "case_id": "RAFT6",
+      "question": "According to Table 2, how many percentage points higher is RAFT's HotpotQA accuracy than RAFT w.o CoT's?",
+      "expected_answer": "35.28% versus 25.62%, a difference of 9.66 percentage points.",
+      "supporting_pages": [7],
+      "should_refuse": false,
+      "table_reference": {"table": 2, "physical_page": 7, "rows": ["RAFT", "RAFT w.o CoT"], "column": "HotpotQA", "values": [35.28, 25.62], "expected_difference": 9.66, "difference_unit": "percentage points"}
+    },
+    {
+      "case_id": "RAFT7",
+      "question": "In Table 2, how many percentage points higher is RAFT's HuggingFace accuracy than RAFT w.o CoT's?",
+      "expected_answer": "74.00% versus 59.07%, a difference of 14.93 percentage points.",
+      "supporting_pages": [7],
+      "should_refuse": false,
+      "table_reference": {"table": 2, "physical_page": 7, "rows": ["RAFT", "RAFT w.o CoT"], "column": "HuggingFace", "values": [74.00, 59.07], "expected_difference": 14.93, "difference_unit": "percentage points"}
+    },
+    {
+      "case_id": "RAFT8",
+      "question": "In Table 2, how many percentage points higher is RAFT w.o CoT's Torch Hub accuracy than RAFT's?",
+      "expected_answer": "86.56% versus 84.95%, a difference of 1.61 percentage points.",
+      "supporting_pages": [7],
+      "should_refuse": false,
+      "table_reference": {"table": 2, "physical_page": 7, "rows": ["RAFT w.o CoT", "RAFT"], "column": "Torch Hub", "values": [86.56, 84.95], "expected_difference": 1.61, "difference_unit": "percentage points"}
+    },
+    {
+      "case_id": "RAFTR1",
+      "question": "According to Table 1, what is RAFT (LLaMA2-7B)'s average execution time per query on PubMed?",
+      "expected_answer": "The provided passages do not contain enough information to answer this question.",
+      "supporting_pages": [],
+      "should_refuse": true,
+      "table_reference": {"table": 1, "physical_page": 5, "missing_field": "average execution time per query; Table 1 only reports task performance"}
+    },
+    {
+      "case_id": "RAFTR2",
+      "question": "According to Table 2, what confidence interval is reported for RAFT's HotpotQA accuracy?",
+      "expected_answer": "The provided passages do not contain enough information to answer this question.",
+      "supporting_pages": [],
+      "should_refuse": true,
+      "table_reference": {"table": 2, "physical_page": 7, "missing_field": "confidence interval; Table 2 has point estimates only"}
+    }
+  ]
+}

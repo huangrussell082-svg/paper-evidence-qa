@@ -1,0 +1,10 @@
+numpy==2.4.6
+ollama==0.6.2
+pypdf==7.1.1
+scikit-learn==1.9.1
+sentence-transformers==6.1.0
+
+# Minimum patched versions for transitive dependencies.
+certifi>=2026.10.19
+filelock>=4.2.1
+setuptools>=84.1.0

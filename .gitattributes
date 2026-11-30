@@ -1,0 +1,4 @@
+# Keep byte-level holdout protocol hashes stable across checkouts.
+/compare_table_holdout.py text eol=lf
+/compare_structured_table_evidence.py text eol=lf
+/compare_validated_table_calculation.py text eol=lf

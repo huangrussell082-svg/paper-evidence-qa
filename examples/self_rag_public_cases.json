@@ -1,0 +1,450 @@
+{
+  "source": {
+    "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+    "authors": [
+      "Akari Asai",
+      "Zeqiu Wu",
+      "Yizhong Wang",
+      "Avirup Sil",
+      "Hannaneh Hajishirzi"
+    ],
+    "arxiv_id": "2310.11511v1",
+    "pdf_url": "https://arxiv.org/pdf/2310.11511v1",
+    "pdf_sha256": "d9eaa1398abac0df67a9d0933a5bf8b6d9d83d2e72da2a486073cd842dd52978",
+    "pdf_pages": 30,
+    "page_convention": "1-based physical PDF pages, including the title page",
+    "pdf_redistributed": false,
+    "note": "Use the pinned public PDF. This case file contains project-authored questions, reference paraphrases and short evidence anchors; it does not redistribute the PDF."
+  },
+  "protocol": {
+    "kind": "pre_registered_second_paper_prose_validation",
+    "created_on_local_date": "2026-11-10",
+    "annotation_origin": "Project-authored annotations checked against the local pinned PDF text; not independent external annotation.",
+    "selection_rule": "Fix all eight questions before running retrieval or generation. Do not select or remove questions based on Top 3, expansion benefit or model answers.",
+    "gold_usage": "Reference answers, supporting pages, evidence groups, signatures and refusal audits are for scoring only. Retrieval and generation receive only the question and paper text. Same-page expansion receives only baseline chunks and all paper chunks.",
+    "signature_semantics": "All phrases in one inner signature must occur in one actual chunk; separate inner lists are alternatives. Literal anchor matches are an evidence-presence aid, not a semantic correctness score.",
+    "scope": "Six English prose/method/mechanism/multi-part questions and two unanswerable controls on Self-RAG v1. Each run indexes one paper. Existing table cases and failures remain separate.",
+    "planned_on_local_date": "2026-11-09"
+  },
+  "cases": [
+    {
+      "case_id": "S1",
+      "question": "What two weaknesses of conventional RAG motivate Self-RAG?",
+      "expected_answer": "Indiscriminate retrieval can introduce unnecessary or off-topic passages and reduce generation quality or versatility. Even with relevant retrieved passages, generated output is not guaranteed to be consistent with them.",
+      "supporting_pages": [
+        1
+      ],
+      "evidence_groups": [
+        {
+          "claim": "Indiscriminate retrieval can introduce unnecessary or off-topic passages and lower generation quality.",
+          "supporting_pages": [
+            1
+          ],
+          "passage_signatures": [
+            [
+              "unnecessary or off-topic passages",
+              "low-quality generations"
+            ]
+          ]
+        },
+        {
+          "claim": "Generated output is not guaranteed to be consistent with retrieved relevant passages.",
+          "supporting_pages": [
+            1
+          ],
+          "passage_signatures": [
+            [
+              "output is not guaranteed to be consistent with retrieved relevant passages"
+            ]
+          ]
+        }
+      ],
+      "should_refuse": false
+    },
+    {
+      "case_id": "S2",
+      "question": "How does Self-RAG generate the next segment when retrieval is needed versus when it is not?",
+      "expected_answer": "When retrieval is not needed, it generates the next segment directly and assesses its utility. When retrieval is needed, it processes retrieved passages in parallel, evaluates relevance, generates candidate segments, evaluates support and utility, and ranks the candidates using the critique signals.",
+      "supporting_pages": [
+        4
+      ],
+      "evidence_groups": [
+        {
+          "claim": "Without retrieval, the model generates the next segment directly as a standard LM.",
+          "supporting_pages": [
+            4
+          ],
+          "passage_signatures": [
+            [
+              "If retrieval is not required",
+              "standard LM"
+            ]
+          ]
+        },
+        {
+          "claim": "The no-retrieval branch also predicts the utility critique.",
+          "supporting_pages": [
+            4
+          ],
+          "passage_signatures": [
+            [
+              "Mgen predicts ISUSE"
+            ]
+          ]
+        },
+        {
+          "claim": "When retrieval is needed, multiple passages are processed in parallel.",
+          "supporting_pages": [
+            4
+          ],
+          "passage_signatures": [
+            [
+              "processes multiple passages in parallel"
+            ]
+          ]
+        },
+        {
+          "claim": "The model evaluates passage relevance before or along with generating candidates.",
+          "supporting_pages": [
+            4
+          ],
+          "passage_signatures": [
+            [
+              "critique token to evaluate the retrieved",
+              "relevance"
+            ]
+          ]
+        },
+        {
+          "claim": "The model evaluates whether a response segment is supported by its passage.",
+          "supporting_pages": [
+            4
+          ],
+          "passage_signatures": [
+            [
+              "response segment is supported by the passage"
+            ]
+          ]
+        },
+        {
+          "claim": "The model evaluates the overall utility of the generated response.",
+          "supporting_pages": [
+            4
+          ],
+          "passage_signatures": [
+            [
+              "new critique token evaluates the overall",
+              "utility of the response"
+            ]
+          ]
+        },
+        {
+          "claim": "Candidate segments are ranked using relevance, support and utility critiques.",
+          "supporting_pages": [
+            4
+          ],
+          "passage_signatures": [
+            [
+              "Rankyt based on ISREL , ISSUP , ISUSE"
+            ]
+          ]
+        }
+      ],
+      "should_refuse": false
+    },
+    {
+      "case_id": "S3",
+      "question": "How are reflection annotations obtained, and why is a separate critic unnecessary at inference?",
+      "expected_answer": "GPT-4 is prompted to produce reflection-token supervision, which is distilled into a trained critic. The critic inserts reflection tokens into the generator training corpus offline. The generator then learns to produce those tokens itself, so it does not need the critic at inference.",
+      "supporting_pages": [
+        4,
+        5
+      ],
+      "evidence_groups": [
+        {
+          "claim": "GPT-4 produces reflection-token supervision.",
+          "supporting_pages": [
+            5
+          ],
+          "passage_signatures": [
+            [
+              "prompting GPT-4 to generate reflection tokens"
+            ]
+          ]
+        },
+        {
+          "claim": "The supervision is distilled into an in-house critic model.",
+          "supporting_pages": [
+            5
+          ],
+          "passage_signatures": [
+            [
+              "distill their knowledge into an in-houseC"
+            ]
+          ]
+        },
+        {
+          "claim": "The critic inserts reflection tokens into task outputs offline.",
+          "supporting_pages": [
+            4
+          ],
+          "passage_signatures": [
+            [
+              "inserting reflection tokens into task outputs offline"
+            ]
+          ]
+        },
+        {
+          "claim": "The generator learns to produce reflection tokens without relying on the critic at inference.",
+          "supporting_pages": [
+            4
+          ],
+          "passage_signatures": [
+            [
+              "generate reflection tokens by itself",
+              "without relying on the critic at inference time"
+            ]
+          ]
+        }
+      ],
+      "should_refuse": false
+    },
+    {
+      "case_id": "S4",
+      "question": "Which tokens are prediction targets during generator training, and which retrieved material is excluded from the loss?",
+      "expected_answer": "The generator learns to predict the target task output and reflection tokens using the next-token objective. Retrieved text chunks enclosed by <p> and </p> are masked out of the loss.",
+      "supporting_pages": [
+        5
+      ],
+      "evidence_groups": [
+        {
+          "claim": "The generator predicts the target task output.",
+          "supporting_pages": [
+            5
+          ],
+          "passage_signatures": [
+            [
+              "M learns to predict the target output"
+            ]
+          ]
+        },
+        {
+          "claim": "The generator also predicts reflection tokens.",
+          "supporting_pages": [
+            5
+          ],
+          "passage_signatures": [
+            [
+              "predict the target output as well as the reflection tokens"
+            ]
+          ]
+        },
+        {
+          "claim": "Retrieved text chunks enclosed by <p> and </p> are masked out of loss calculation.",
+          "supporting_pages": [
+            5
+          ],
+          "passage_signatures": [
+            [
+              "mask out the retrieved text chunks",
+              "<p> and </p>",
+              "loss calculation"
+            ]
+          ]
+        }
+      ],
+      "should_refuse": false
+    },
+    {
+      "case_id": "S5",
+      "question": "How can retrieval frequency and evidence support be controlled at inference without retraining?",
+      "expected_answer": "Retrieval can be triggered when the normalized probability of Retrieve=Yes exceeds a chosen threshold. Critique weights can be adjusted, including increasing the ISSUP weight to favor evidence-supported output. Hard constraints can instead filter continuations with an undesirable token such as ISSUP=No support. These changes require no additional training.",
+      "supporting_pages": [
+        6
+      ],
+      "evidence_groups": [
+        {
+          "claim": "A threshold on the normalized Retrieve=Yes probability controls retrieval.",
+          "supporting_pages": [
+            6
+          ],
+          "passage_signatures": [
+            [
+              "Retrieve =Yes token normalized",
+              "designated threshold",
+              "trigger retrieval"
+            ]
+          ]
+        },
+        {
+          "claim": "Increasing the ISSUP weight can favor evidence-supported output.",
+          "supporting_pages": [
+            6
+          ],
+          "passage_signatures": [
+            [
+              "weight term for the ISSUP score higher"
+            ]
+          ]
+        },
+        {
+          "claim": "Hard constraints can filter continuations marked with ISSUP=No support.",
+          "supporting_pages": [
+            6
+          ],
+          "passage_signatures": [
+            [
+              "filter out a segment continuation",
+              "No support"
+            ]
+          ]
+        },
+        {
+          "claim": "Inference behavior can be tailored without additional training.",
+          "supporting_pages": [
+            6
+          ],
+          "passage_signatures": [
+            [
+              "tailors an LM with no additional training"
+            ]
+          ]
+        }
+      ],
+      "should_refuse": false
+    },
+    {
+      "case_id": "S6",
+      "question": "What are the default critique weights, retrieval thresholds, beam width, and token-level decoding method?",
+      "expected_answer": "The default ISREL, ISSUP and ISUSE weights are 1.0, 1.0 and 0.5 respectively. The retrieval threshold is 0.2 for most tasks and 0 for ALCE. Segment-level beam width is 2, and token-level decoding is greedy.",
+      "supporting_pages": [
+        7
+      ],
+      "evidence_groups": [
+        {
+          "claim": "The default ISREL weight is 1.0.",
+          "supporting_pages": [
+            7
+          ],
+          "passage_signatures": [
+            [
+              "weight terms ISREL , ISSUP , ISUSE",
+              "1.0, 1.0 and 0.5, respectively"
+            ]
+          ]
+        },
+        {
+          "claim": "The default ISSUP weight is 1.0.",
+          "supporting_pages": [
+            7
+          ],
+          "passage_signatures": [
+            [
+              "weight terms ISREL , ISSUP , ISUSE",
+              "1.0, 1.0 and 0.5, respectively"
+            ]
+          ]
+        },
+        {
+          "claim": "The default ISUSE weight is 0.5.",
+          "supporting_pages": [
+            7
+          ],
+          "passage_signatures": [
+            [
+              "weight terms ISREL , ISSUP , ISUSE",
+              "1.0, 1.0 and 0.5, respectively"
+            ]
+          ]
+        },
+        {
+          "claim": "The retrieval threshold is 0.2 for most tasks.",
+          "supporting_pages": [
+            7
+          ],
+          "passage_signatures": [
+            [
+              "retrieval threshold",
+              "0.2 for most tasks"
+            ]
+          ]
+        },
+        {
+          "claim": "The retrieval threshold is 0 for ALCE.",
+          "supporting_pages": [
+            7
+          ],
+          "passage_signatures": [
+            [
+              "to 0 for ALCE"
+            ]
+          ]
+        },
+        {
+          "claim": "The segment-level beam width is 2.",
+          "supporting_pages": [
+            7
+          ],
+          "passage_signatures": [
+            [
+              "segment level",
+              "beam width of 2"
+            ]
+          ]
+        },
+        {
+          "claim": "Token-level generation uses greedy decoding.",
+          "supporting_pages": [
+            7
+          ],
+          "passage_signatures": [
+            [
+              "token-level generation",
+              "greedy decoding"
+            ]
+          ]
+        }
+      ],
+      "should_refuse": false
+    },
+    {
+      "case_id": "SR1",
+      "question": "What exact total training electricity consumption in kWh is reported for Self-RAG?",
+      "expected_answer": "The provided passages do not contain enough information to answer this question.",
+      "supporting_pages": [],
+      "should_refuse": true,
+      "refusal_audit": {
+        "missing_field": "Exact total training electricity consumption in kWh",
+        "related_physical_pages_checked": [
+          19
+        ],
+        "full_document_text_search_terms": [
+          "kWh",
+          "electric",
+          "energy"
+        ],
+        "note": "The computations section reports hardware and training settings, not a measured kWh total. Do not infer electricity use from GPU models or counts."
+      }
+    },
+    {
+      "case_id": "SR2",
+      "question": "What measured p99 end-to-end production latency in milliseconds is reported for Self-RAG?",
+      "expected_answer": "The provided passages do not contain enough information to answer this question.",
+      "supporting_pages": [],
+      "should_refuse": true,
+      "refusal_audit": {
+        "missing_field": "Measured p99 end-to-end production latency in milliseconds",
+        "related_physical_pages_checked": [
+          10,
+          19
+        ],
+        "full_document_text_search_terms": [
+          "p99",
+          "latency",
+          "efficiency"
+        ],
+        "note": "Related passages discuss retrieval-frequency trade-offs and inference hardware, not measured production p99 latency. Do not substitute mean latency, throughput or a hardware-based estimate."
+      }
+    }
+  ]
+}

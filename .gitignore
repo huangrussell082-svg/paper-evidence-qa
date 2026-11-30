@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local environments and editor settings
+.venv/
+venv/
+.vscode/
+.idea/
+
+# Private documents
+data/
+private/
+
+# Thesis-specific evaluation outputs
+generator_comparison_*.json
+retrieval_comparison*.txt
+reports/
+
+# Local collaboration instructions
+AGENTS.md
+
+# Environment variables and caches
+.env
+.env.*
+.cache/
+
+# Proposed public release exclusions (tracked paths still need index review)
+/src/pdf_extract.py
+/src/chunking.py
+/examples/crag_public_cases.json
+/examples/crag_table_cases.json
+/examples/crag_table_holdout_cases.json
+/day2_metadata.py
+/day2_read_metadata.py
+/day5_test.txt
+/day6-data-quality/
+/lambda_event_lab.py
+/s3_event.json
+/tmp/
+
+# Documents, raw journals, model weights, and credential containers
+*.pdf
+*.jsonl
+*.gguf
+*.safetensors
+*.pt
+*.pth
+*.onnx
+*.pkl
+*.pickle
+*.pem
+*.key
+*.p12
+*.pfx

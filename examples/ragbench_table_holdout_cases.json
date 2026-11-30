@@ -1,0 +1,100 @@
+{
+  "source": {
+    "title": "RAGBench: Explainable Benchmark for Retrieval-Augmented Generation Systems",
+    "arxiv_id": "2407.11005v2",
+    "pdf_url": "https://arxiv.org/pdf/2407.11005v2",
+    "pdf_sha256": "16aace98845b357ad8285d88e2277b4f878b44a7498817454230a114a2d71d92",
+    "page_convention": "1-based physical PDF pages",
+    "pdf_redistributed": false
+  },
+  "protocol": {
+    "kind": "post_freeze_independent_paper",
+    "validator_sha256_before_case_creation": "3af2c55a525d7cf61b59192e601af31e0e685a693209da498c541ed9c127f8ce",
+    "parser_sha256_before_case_creation": "6b1bf5c4e1dacf641cc39dd3ec152d1d6281a94b1631f48148a16e3e0cf30835",
+    "harness_sha256_before_case_creation": "47449e93e066b311783129e9e318025fb45f9a795be97729e1ccf073e69eb289",
+    "gold_usage": "reference values are for scoring only, not retrieval, row selection, or arithmetic",
+    "note": "Independent public paper selected after the validator/parser freeze. Cases were manually annotated from visually inspected PDF tables, not by an external annotator. Eight answerable comparisons span Tables 1-6; two refusal controls target explicitly missing fields. Fractional scores are differences in score units, not percentage points. The current harness automatically checks the validator hash but not the parser or harness hashes; those were manually checked before scoring."
+  },
+  "cases": [
+    {
+      "case_id": "RBT1",
+      "question": "According to Table 1, how many more test examples does MS Marco have than HotpotQA?",
+      "expected_answer": "MS Marco has 839 test examples and HotpotQA has 776, so the difference is 63 test examples.",
+      "supporting_pages": [4],
+      "should_refuse": false,
+      "table_reference": {"table": 1, "physical_page": 4, "rows": ["MS Marco", "HotpotQA"], "column": "#Test", "values": [839, 776], "expected_difference": 63, "difference_unit": "test examples"}
+    },
+    {
+      "case_id": "RBT2",
+      "question": "In Table 1, how many more documents does MS Marco have than PubMedQA?",
+      "expected_answer": "MS Marco lists 10 documents and PubMedQA lists 4, a difference of 6 documents.",
+      "supporting_pages": [4],
+      "should_refuse": false,
+      "table_reference": {"table": 1, "physical_page": 4, "rows": ["MS Marco", "PubMedQA"], "column": "#docs", "values": [10, 4], "expected_difference": 6, "difference_unit": "documents"}
+    },
+    {
+      "case_id": "RBT3",
+      "question": "In Table 2, how much higher is the DelucionQA span-level Adherence accuracy than the example-level Adherence accuracy?",
+      "expected_answer": "The span-level score is 0.95 and the example-level score is 0.93, a difference of 0.02 accuracy score units.",
+      "supporting_pages": [7],
+      "should_refuse": false,
+      "table_reference": {"table": 2, "physical_page": 7, "rows": ["DelucionQA - span level", "DelucionQA - example level"], "column": "Accuracy", "values": [0.95, 0.93], "expected_difference": 0.02, "difference_unit": "accuracy score units"}
+    },
+    {
+      "case_id": "RBT4",
+      "question": "In Table 3, how much higher is DeBERTA's hallucination AUROC for HotpotQA than for MS Marco?",
+      "expected_answer": "DeBERTA's hallucination AUROC is 0.85 for HotpotQA and 0.70 for MS Marco, a difference of 0.15 AUROC score units.",
+      "supporting_pages": [9],
+      "should_refuse": false,
+      "table_reference": {"table": 3, "physical_page": 9, "rows": ["HotpotQA", "MS Marco"], "column": "DeBERTA.Hal AUROC", "values": [0.85, 0.70], "expected_difference": 0.15, "difference_unit": "AUROC score units"}
+    },
+    {
+      "case_id": "RBT5",
+      "question": "According to Table 3, how much higher is GPT-3.5's relevance RMSE for PubMedQA than for CovidQA-RAG?",
+      "expected_answer": "GPT-3.5's relevance RMSE is 0.21 for PubMedQA and 0.18 for CovidQA-RAG, a difference of 0.03 RMSE score units.",
+      "supporting_pages": [9],
+      "should_refuse": false,
+      "table_reference": {"table": 3, "physical_page": 9, "rows": ["PubMedQA", "CovidQA-RAG"], "column": "GPT-3.5.Rel RMSE", "values": [0.21, 0.18], "expected_difference": 0.03, "difference_unit": "RMSE score units"}
+    },
+    {
+      "case_id": "RBT6",
+      "question": "In Table 4, how much higher is the DelucionQA example-level Adherence accuracy after removing Neither than before removal?",
+      "expected_answer": "The score after removing Neither is 0.93 versus 0.76 before removal, a difference of 0.17 accuracy score units.",
+      "supporting_pages": [19],
+      "should_refuse": false,
+      "table_reference": {"table": 4, "physical_page": 19, "rows": ["DelucionQA - example level - remove Neither", "DelucionQA - example level"], "column": "Accuracy", "values": [0.93, 0.76], "expected_difference": 0.17, "difference_unit": "accuracy score units"}
+    },
+    {
+      "case_id": "RBT7",
+      "question": "In Table 5, how much higher is NQ relevance Kendall's tau for binary scores than for continuous scores?",
+      "expected_answer": "NQ relevance Kendall's tau is 1.0 for binary scores versus 0.94 for continuous scores, a difference of 0.06 tau score units.",
+      "supporting_pages": [19],
+      "should_refuse": false,
+      "table_reference": {"table": 5, "physical_page": 19, "rows": ["Kendall's Tau binary", "Kendall's Tau continuous"], "column": "NQ.Rel", "values": [1.0, 0.94], "expected_difference": 0.06, "difference_unit": "tau score units"}
+    },
+    {
+      "case_id": "RBT8",
+      "question": "In Table 6, for tfidf with k=2 and gpt-4o, how much higher is average completeness with the short prompt than with the long prompt?",
+      "expected_answer": "Average completeness is 0.81 with the short prompt and 0.57 with the long prompt, a difference of 0.24 score units.",
+      "supporting_pages": [21],
+      "should_refuse": false,
+      "table_reference": {"table": 6, "physical_page": 21, "rows": ["tfidf k=2 short gpt-4o", "tfidf k=2 long gpt-4o"], "column": "ave completeness", "values": [0.81, 0.57], "expected_difference": 0.24, "difference_unit": "score units"}
+    },
+    {
+      "case_id": "RBTR1",
+      "question": "According to Table 3, what is RAGAS's utilization RMSE for PubMedQA?",
+      "expected_answer": "The provided passages do not contain enough information to answer this question.",
+      "supporting_pages": [],
+      "should_refuse": true,
+      "table_reference": {"table": 3, "physical_page": 9, "missing_field": "RAGAS utilization RMSE is marked '-' and the caption says RAGAS does not evaluate Utilization"}
+    },
+    {
+      "case_id": "RBTR2",
+      "question": "According to Table 6, what is the generation latency for tfidf with k=2, the short prompt, and gpt-4o?",
+      "expected_answer": "The provided passages do not contain enough information to answer this question.",
+      "supporting_pages": [],
+      "should_refuse": true,
+      "table_reference": {"table": 6, "physical_page": 21, "missing_field": "generation latency or execution time for that configuration is not reported in Table 6"}
+    }
+  ]
+}
