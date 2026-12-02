@@ -1,4 +1,4 @@
-# GAP AI Prep: Local Hybrid RAG for Research Papers
+# Paper Evidence QA
 
 A local, evidence-grounded question-answering system for research papers. The
 project reads a PDF, retrieves relevant page-aware passages with lexical and
@@ -301,7 +301,7 @@ The paper selects the model using validation macro F1 [Page 8].
 ## Project structure
 
 ```text
-gap-ai-prep/
+paper-evidence-qa/
 ├── .github/workflows/tests.yml    # Python 3.11 unit-test CI
 ├── main.py                        # Interactive end-to-end application
 ├── compare_retrievers.py          # Retrieval comparison for supplied cases
@@ -573,9 +573,8 @@ the manifest files. The GitHub Actions workflow in
 `.github/workflows/tests.yml` installs the pinned dependencies and runs these
 unit tests on Python 3.11 for pushes and pull requests. Installing packages
 requires network access, but test execution does not require Ollama, model
-downloads, or any private PDF. The workflow has not been verified on GitHub
-until the repository is published and a run completes; unit tests are not a
-substitute for an end-to-end local-model evaluation.
+downloads, or any private PDF. The first GitHub Actions run passed all
+232 unit tests on Ubuntu with Python 3.11 for commit `e0ad3c1`.
 
 ## Publication, privacy and licensing
 

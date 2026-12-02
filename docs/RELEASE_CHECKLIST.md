@@ -32,9 +32,10 @@ not remove already staged versions.
 
 ## Index update needs separate approval
 
-After review, the concrete proposed Git action is to remove only the five
-excluded file paths from the index while keeping their working copies, and
-stage only the latest files named in release-files.txt. The five paths are:
+Stage only the reviewed files listed in `release-files.txt`. If an excluded
+path is already staged, obtain approval to remove it from the index and keep
+its working copy. The first release review removed these five paths from the
+index:
 
 - src/pdf_extract.py
 - src/chunking.py
@@ -42,9 +43,7 @@ stage only the latest files named in release-files.txt. The five paths are:
 - examples/crag_table_cases.json
 - examples/crag_table_holdout_cases.json
 
-This operation is not performed by check_release.py. It must not delete local
-files, add unrelated exercises, create a commit or set a remote. Use the
-latest working versions of the reviewed files when preparing the index.
+`check_release.py` reports findings and leaves the index untouched.
 
 ## After an authorized index update
 
@@ -57,9 +56,9 @@ address before the first commit. Do not derive an address from a guessed
 username or silently configure an identity.
 
 Commit creation, remote configuration, pushing and repository visibility
-need separate explicit approval. Once published, check a real GitHub Actions
-run and available secret-scanning/push-protection features. Local unit tests
-do not establish that those features have run.
+need separate explicit approval. After pushing, verify the GitHub Actions run
+for the pushed commit. Review the repository's available secret-scanning and
+push-protection features.
 
 ## Release status limitations
 
@@ -85,6 +84,8 @@ exact matching prompts, contexts and answers. All original reports remain
 private and unchanged. See the evaluation summary for the separate baseline
 and regression fingerprints.
 
-Review the source and examples alongside the candidate scan results. The
-actual index still contains five excluded paths and older file versions and
-requires a separate review before publication.
+## First GitHub upload on 2026-12-02
+
+The first commit (`e0ad3c1`) contained all 84 paths in `release-files.txt`.
+It was pushed to `main` in the private `paper-evidence-qa` repository.
+GitHub Actions passed all 232 unit tests on Ubuntu with Python 3.11.
